@@ -11,14 +11,14 @@
 class Solution {
     public ListNode reverseList(ListNode head) {
         if(head==null || head.next==null) return head;
-        ListNode prev=null;
         ListNode temp=head;
+        ListNode before=null;
         while(temp!=null){
             ListNode after=temp.next;
-            temp.next=prev;
-            prev=temp;
+            temp.next=before;
+            before=temp;
             temp=after;
         }
-        return prev;
+        return before;
     }
 }
