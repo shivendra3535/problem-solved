@@ -5,20 +5,20 @@ class Solution {
         nums[j]=temp;
     }
     public void sortColors(int[] nums) {
-        int left=0;
-        int mid=0;
-        int right=nums.length-1;
-        while(mid<=right){
-            if(nums[mid]==0){
-                swap(nums,mid,left);
-                mid++;
-                left++;
+        int l=0;
+        int m=0;
+        int h=nums.length-1;
+        while(m<=h){
+            if(nums[m]==0){
+                swap(nums,l,m);
+                l++;
+                m++;
             }
-            else if(nums[mid]==2){
-                swap(nums,mid,right);
-                right--;
+            else if(nums[m]==2){
+                swap(nums,m,h);
+                h--;
             }
-            else mid++;
+            else m++;
         }
     }
 }
