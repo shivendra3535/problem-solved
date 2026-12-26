@@ -1,5 +1,5 @@
 class Solution {
-    public void rev(int []nums, int i, int j){
+    public void reverse(int i, int j, int nums[]){
         while(i<j){
             int temp=nums[i];
             nums[i]=nums[j];
@@ -9,26 +9,28 @@ class Solution {
         }
     }
     public void nextPermutation(int[] nums) {
+        if(nums.length==1) return;
         int index=-1;
-        int n=nums.length;
-        for(int i=n-2; i>=0; i--){
+        for(int i=nums.length-2; i>=0; i--){
             if(nums[i]<nums[i+1]){
                 index=i;
                 break;
             }
         }
         if(index==-1){
-            Arrays.sort(nums);
+            reverse(0,nums.length-1,nums);
             return;
         }
-        for(int i=n-1; i>index; i--){
+        
+        for(int i=nums.length-1; i>index; i--){
             if(nums[i]>nums[index]){
                 int temp=nums[i];
                 nums[i]=nums[index];
                 nums[index]=temp;
+                reverse(index+1,nums.length-1,nums);
                 break;
             }
         }
-        rev(nums,index+1,n-1);
+
     }
 }
